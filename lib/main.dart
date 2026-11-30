@@ -1,6 +1,10 @@
+import 'package:flutter_rust_example/src/rust/api.dart';
+import 'package:flutter_rust_example/src/rust/frb_generated.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
+Future<void> main() async {
+  // Load the Rust library before any Rust function is called.
+  await RustLib.init();
   runApp(const MyApp());
 }
 
@@ -56,6 +60,9 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
+  // Calls the Rust function greet() from rust/src/api.rs.
+  late final String _greeting = greet(name: 'Flutter');
+
   void _incrementCounter() {
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -104,6 +111,8 @@ class _MyHomePageState extends State<MyHomePage> {
           // wireframe for each widget.
           mainAxisAlignment: .center,
           children: [
+            Text(_greeting),
+            const SizedBox(height: 16),
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',
